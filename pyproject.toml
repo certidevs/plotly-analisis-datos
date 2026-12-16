@@ -1,0 +1,20 @@
+[project]
+name = "plotly-analisis-datos"
+version = "0.1.0"
+description = "Código, datos y prácticas del curso Plotly para análisis de datos"
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=6.29",
+    "kaleido>=1.0",
+    "pandas>=2.2",
+    "plotly>=6.0",
+]
+
+[dependency-groups]
+comprobacion = [
+    "nbconvert>=7.16",
+]
+
+[tool.uv]
+# El repositorio no se instala como paquete: cada carpeta de lección se ejecuta tal cual
+package = false

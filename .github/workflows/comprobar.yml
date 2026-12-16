@@ -1,0 +1,42 @@
+name: comprobar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Instalar las bibliotecas
+        run: uv sync --group comprobacion
+
+      - name: Descargar los datos de Brújula
+        run: uv run python datos/descargar.py
+
+      - name: Ejecutar los scripts
+        run: |
+          while IFS= read -r script; do
+            # Las prácticas se rellenan a mano: se comprueba que compilan y se
+            # ejecuta su solución, en soluciones/.
+            case "$script" in
+              */practicas/practica_*.py) uv run python -m py_compile "$script"; continue ;;
+            esac
+            echo "::group::$script"
+            uv run python "$script"
+            echo "::endgroup::"
+          done < <(find . -name '*.py' -not -path './.venv/*' | sort)
+
+      - name: Ejecutar los cuadernos
+        run: |
+          while IFS= read -r cuaderno; do
+            echo "::group::$cuaderno"
+            uv run jupyter nbconvert --to notebook --execute --stdout "$cuaderno" > /dev/null
+            echo "::endgroup::"
+          done < <(find . -name '*.ipynb' -not -path './.venv/*' -not -path '*/.ipynb_checkpoints/*' | sort)

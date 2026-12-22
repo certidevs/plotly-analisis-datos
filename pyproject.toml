@@ -1,13 +1,21 @@
 [project]
 name = "plotly-analisis-datos"
 version = "0.1.0"
-description = "Código, datos y prácticas del curso Plotly para análisis de datos"
+description = "Código, datos y prácticas del curso de Plotly de CertiDevs"
 requires-python = ">=3.12"
 dependencies = [
+    "anywidget>=0.9",
+    "dash>=3.0",
+    "dash-ag-grid>=3.0",
     "ipykernel>=6.29",
     "kaleido>=1.0",
+    "matplotlib>=3.8",
     "pandas>=2.2",
     "plotly>=6.0",
+    "python-dotenv>=1.0",
+    "seaborn>=0.13",
+    "statsmodels>=0.14",
+    "streamlit>=1.40",
 ]
 
 [dependency-groups]

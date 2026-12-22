@@ -20,18 +20,32 @@ jobs:
       - name: Descargar los datos de Brújula
         run: uv run python datos/descargar.py
 
+      - name: Comprobar las listas del README
+        run: uv run python scripts/comprobar_listas.py
+
       - name: Ejecutar los scripts
         run: |
           while IFS= read -r script; do
             # Las prácticas se rellenan a mano: se comprueba que compilan y se
             # ejecuta su solución, en soluciones/.
+            # Las apps de Dash y Streamlit arrancan un servidor: no se
+            # ejecutan, solo se comprueba que compilan.
             case "$script" in
-              */practicas/practica_*.py) uv run python -m py_compile "$script"; continue ;;
+              */practicas/practica_*.py|*/app.py|*/pages/*.py)
+                uv run python -m py_compile "$script"; continue ;;
             esac
             echo "::group::$script"
             uv run python "$script"
             echo "::endgroup::"
           done < <(find . -name '*.py' -not -path './.venv/*' | sort)
+
+      - name: Comprobar que las apps importan
+        run: |
+          while IFS= read -r carpeta; do
+            echo "::group::$carpeta"
+            (cd "$carpeta" && uv run python -c "import app")
+            echo "::endgroup::"
+          done < <(find . -name app.py -not -path './.venv/*' -exec dirname {} \; | sort)
 
       - name: Ejecutar los cuadernos
         run: |

@@ -1,0 +1,33 @@
+{
+  "layout": {
+    "colorway": [
+      "#0077b6",
+      "#00b4d8",
+      "#90e0ef",
+      "#e63946",
+      "#f4a261",
+      "#2a9d8f"
+    ],
+    "font": {
+      "color": "#333333",
+      "family": "Arial",
+      "size": 14
+    },
+    "paper_bgcolor": "#f8f9fa",
+    "plot_bgcolor": "#ffffff",
+    "title": {
+      "font": {
+        "color": "#1a1a2e",
+        "size": 20
+      }
+    },
+    "xaxis": {
+      "gridcolor": "#e0e0e0",
+      "showgrid": true
+    },
+    "yaxis": {
+      "gridcolor": "#e0e0e0",
+      "showgrid": true
+    }
+  }
+}

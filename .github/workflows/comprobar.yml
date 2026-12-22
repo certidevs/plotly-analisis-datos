@@ -17,6 +17,9 @@ jobs:
       - name: Instalar las bibliotecas
         run: uv sync --group comprobacion
 
+      - name: Instalar Chrome, que Kaleido usa para exportar imágenes
+        run: uv run plotly_get_chrome -y
+
       - name: Descargar los datos de Brújula
         run: uv run python datos/descargar.py
 
